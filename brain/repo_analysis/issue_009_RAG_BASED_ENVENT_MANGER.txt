@@ -1,0 +1,654 @@
+
+# REPOSITORY: RAG_BASED_ENVENT_MANGER
+Description: N/A
+Stars: 0
+Forks: 0
+Language: Python
+
+## FOLDER STRUCTURE
+.gitignore
+README.md
+backend
+backend/.env.example
+backend/app
+backend/app/__init__.py
+backend/app/api.py
+backend/app/config.py
+backend/app/db.py
+backend/app/main.py
+backend/app/models.py
+backend/app/schemas.py
+backend/app/services
+backend/app/services/google.py
+backend/app/services/ollama.py
+backend/app/services/optimizer.py
+backend/app/services/rag.py
+backend/app/services/whatsapp.py
+backend/requirements.txt
+docker-compose.yml
+docs
+docs/assets
+docs/assets/agent-workflow.svg
+docs/assets/dashboard-preview.svg
+docs/assets/readme-hero.svg
+frontend
+frontend/.env.example
+frontend/index.html
+frontend/package-lock.json
+frontend/package.json
+frontend/postcss.config.js
+frontend/src
+frontend/src/api.js
+frontend/src/main.jsx
+frontend/src/styles.css
+frontend/tailwind.config.js
+node-gateway
+node-gateway/.env.example
+node-gateway/package-lock.json
+node-gateway/package.json
+node-gateway/src
+node-gateway/src/server.js
+
+## DEPENDENCIES (requirements.txt / package.json)
+
+
+## README
+# RAG Based Event Manager
+
+An AI-powered productivity agent that helps users plan, optimize, and complete their day using local RAG, Google Calendar, Gmail, WhatsApp reminders, and a premium 3D dashboard.
+
+![RAG Based Event Manager hero banner](docs/assets/readme-hero.svg)
+
+This project is designed as a personal operating system for daily execution. It reads the user’s tasks, events, instructions, and communication context, reasons over them with a local Ollama-powered RAG agent, then helps the user create a controlled, optimized schedule.
+
+> Status: active MVP development
+
+---
+
+## Overview
+
+RAG Based Event Manager is a full-stack AI assistant for task and event management.
+
+The agent can:
+
+- Understand the user’s tasks and daily priorities.
+- Use RAG memory to remember preferences, notes, instructions, and task context.
+- Plan an optimized day based on priority, due time, available hours, and estimated effort.
+- Connect with Google Calendar for event planning.
+- Connect with Gmail for instruction and communication context.
+- Send WhatsApp reminders.
+- Understand replies like `DONE`, `SNOOZE 15`, or natural language completion updates.
+- Display the experience in a custom React, Tailwind, and Three.js interface.
+
+The main design principle is control. The agent should assist, recommend, draft, and optimize, but important actions such as calendar changes and outgoing messages should be user-approved.
+
+---
+
+## Why This Exists
+
+Most task managers store work. They do not actively help the user execute it.
+
+This project focuses on the real daily workflow:
+
+1. The user has tasks.
+2. The user has meetings.
+3. The user receives instructions through mail.
+4. The user forgets or delays important work.
+5. The user needs a realistic plan, not just a list.
+6. The system should remind, track, and adapt.
+
+RAG Based Event Manager turns that messy context into a manageable plan.
+
+---
+
+## Core Features
+
+![Dashboard preview](docs/assets/dashboard-preview.svg)
+
+### RAG Planning Agent
+
+- Uses local Ollama models.
+- Retrieves relevant task, event, mail, and preference context.
+- Produces a structured daily plan.
+- Falls back to deterministic planning if Ollama is unavailable.
+
+### Task Optimization
+
+- Sorts tasks by priority, due date, and estimated effort.
+- Creates a realistic workday timeline.
+- Adds buffers between tasks.
+- Flags tasks that cannot fit into the day.
+
+### Google Calendar Integration
+
+Planned integration for:
+
+- Fetching existing events.
+- Detecting conflicts.
+- Creating approved task blocks.
+- Updating schedule when the day changes.
+
+### Gmail Integration
+
+Planned integration for:
+
+- Reading selected instruction emails.
+- Extracting tasks and deadlines.
+- Drafting follow-up messages.
+- Sending approved updates.
+
+### WhatsApp Reminder Loop
+
+Designed flow:
+
+1. Agent schedules reminders.
+2. User receives a WhatsApp message.
+3. User replies `DONE`, `SNOOZE 15`, `RESCHEDULE 5 PM`, or a natural language response.
+4. Backend webhook receives the reply.
+5. Agent updates the task state.
+
+### 3D Frontend Dashboard
+
+- React frontend.
+- Tailwind CSS design system.
+- Three.js agent visualization.
+- Task creation and planning interface.
+- Integration readiness status.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, Vite, Tailwind CSS, Three.js |
+| Gateway | Node.js, Express |
+| Backend | Python, FastAPI |
+| RAG / AI | Ollama |
+| Local LLM | `llama3.1` by default |
+| Embeddings | `nomic-embed-text` by default |
+| Database | SQLite for MVP, PostgreSQL-ready |
+| Background services | Redis-ready |
+| Calendar | Google Calendar API |
+| Mail | Gmail API |
+| Messaging | WhatsApp Business Cloud API |
+
+---
+
+## Architecture
+
+![Agent workflow](docs/assets/agent-workflow.svg)
+
+```mermaid
+flowchart LR
+    User["User"] --> UI["React + Tailwind + Three.js Frontend"]
+    UI --> Gateway["Node.js Gateway"]
+    Gateway --> API["FastAPI Backend"]
+
+    API --> TaskDB["Task Database"]
+    API --> RAG["RAG Memory"]
+    API --> Ollama["Ollama Local Models"]
+    API --> Optimizer["Daily Optimizer"]
+
+    API --> Calendar["Google Calendar API"]
+    API --> Gmail["Gmail API"]
+    API --> WhatsApp["WhatsApp Cloud API"]
+
+    WhatsApp --> Webhook["WhatsApp Webhook"]
+    Webhook --> API
+```
+
+---
+
+## Repository Structure
+
+```txt
+RAG_BASED_ENVENT_MANGER/
+  backend/
+    app/
+      api.py
+      config.py
+      db.py
+      main.py
+      models.py
+      schemas.py
+      services/
+        google.py
+        ollama.py
+        optimizer.py
+        rag.py
+        whatsapp.py
+    requirements.txt
+    .env.example
+
+  frontend/
+    src/
+      api.js
+      main.jsx
+      styles.css
+    package.json
+    .env.example
+
+  node-gateway/
+    src/
+      server.js
+    package.json
+    .env.example
+
+  docker-compose.yml
+  README.md
+```
+
+---
+
+## Getting Started
+
+### 1. Clone The Repository
+
+```powershell
+git clone https://github.com/Mr-Vicky-06/RAG_BASED_ENVENT_MANGER.git
+cd RAG_BASED_ENVENT_MANGER
+```
+
+### 2. Install Ollama
+
+Install Ollama from:
+
+[https://ollama.com](https://ollama.com)
+
+Pull the recommended local models:
+
+```powershell
+ollama pull llama3.1
+ollama pull nomic-embed-text
+```
+
+Start Ollama:
+
+```powershell
+ollama serve
+```
+
+### 3. Configure Backend Environment
+
+Create:
+
+```txt
+backend/.env
+```
+
+Use this template:
+
+```env
+APP_NAME=RAG Task Manager Agent
+APP_ENV=development
+API_CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+
+DATABASE_URL=sqlite:///./rag_agent.db
+REDIS_URL=redis://localhost:6379/0
+
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_CHAT_MODEL=llama3.1
+OLLAMA_EMBED_MODEL=nomic-embed-text
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/api/auth/google/callback
+GOOGLE_TOKEN_ENCRYPTION_KEY=
+GOOGLE_SCOPES=https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.send
+
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_VERIFY_TOKEN=change-me-local-verify-token
+WHATSAPP_APP_SECRET=
+```
+
+### 4. Configure Gateway Environment
+
+Create:
+
+```txt
+node-gateway/.env
+```
+
+```env
+PORT=3000
+BACKEND_URL=http://localhost:8000
+FRONTEND_ORIGIN=http://localhost:5173
+```
+
+### 5. Configure Frontend Environment
+
+Create:
+
+```txt
+frontend/.env
+```
+
+```env
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+---
+
+## Required API Keys And Credentials
+
+### Google Calendar And Gmail
+
+Create credentials in Google Cloud Console:
+
+[https://console.cloud.google.com](https://console.cloud.google.com)
+
+Required setup:
+
+- Create or select a Google Cloud project.
+- Enable Google Calendar API.
+- Enable Gmail API.
+- Configure OAuth consent screen.
+- Create OAuth 2.0 credentials.
+- Add the backend callback URL.
+
+Required variables:
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/api/auth/google/callback
+GOOGLE_TOKEN_ENCRYPTION_KEY=
+```
+
+Recommended MVP scopes:
+
+```txt
+https://www.googleapis.com/auth/calendar.events
+https://www.googleapis.com/auth/gmail.readonly
+https://www.googleapis.com/auth/gmail.compose
+https://www.googleapis.com/auth/gmail.send
+```
+
+### WhatsApp Cloud API
+
+Create a Meta developer app and configure WhatsApp Business Cloud API:
+
+[https://developers.facebook.com/docs/whatsapp/cloud-api](https://developers.facebook.com/docs/whatsapp/cloud-api)
+
+Required variables:
+
+```env
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_APP_SECRET=
+```
+
+Webhook endpoints:
+
+```txt
+GET  /api/webhooks/whatsapp
+POST /api/webhooks/whatsapp
+```
+
+For local webhook testing, expose the backend using ngrok or Cloudflare Tunnel:
+
+```powershell
+ngrok http 8000
+```
+
+Then configure the public webhook URL in Meta:
+
+```txt
+https://your-public-url.ngrok-free.app/api/webhooks/whatsapp
+```
+
+---
+
+## Run Locally
+
+### Backend
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+If Python is not available on PATH in your system, install Python 3.11+ or run with the available Python executable directly.
+
+### Node Gateway
+
+```powershell
+cd node-gateway
+npm.cmd install
+npm.cmd run dev
+```
+
+Gateway URL:
+
+```txt
+http://localhost:3000
+```
+
+### Frontend
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Frontend URL:
+
+```txt
+http://localhost:5173
+```
+
+---
+
+## Docker Services
+
+The project includes PostgreSQL and Redis services for future production-style development.
+
+```powershell
+docker compose up -d
+```
+
+Services:
+
+| Service | Port |
+| --- | --- |
+| PostgreSQL | `5432` |
+| Redis | `6379` |
+
+The MVP currently defaults to SQLite for fast local development.
+
+---
+
+## API Overview
+
+### Health
+
+```http
+GET /api/health
+```
+
+Returns backend status and integration readiness.
+
+### Integrations
+
+```http
+GET /api/integrations
+```
+
+Returns Google and WhatsApp configuration status.
+
+### Tasks
+
+```http
+GET /api/tasks
+POST /api/tasks
+PATCH /api/tasks/{task_id}/done
+```
+
+Example task payload:
+
+```json
+{
+  "title": "Prepare project report",
+  "notes": "Use yesterday's meeting notes",
+  "priority": "high",
+  "estimated_minutes": 60
+}
+```
+
+### Plan The Day
+
+```http
+POST /api/plan
+```
+
+Example payload:
+
+```json
+{
+  "workday_start": "2026-04-25T09:00:00",
+  "workday_end": "2026-04-25T18:00:00",
+  "include_calendar": true,
+  "send_whatsapp_reminders": true
+}
+```
+
+### WhatsApp Webhook
+
+```http
+GET /api/webhooks/whatsapp
+POST /api/webhooks/whatsapp
+```
+
+Supported replies in the MVP:
+
+```txt
+DONE
+COMPLETED
+FINISHED
+SNOOZE 15
+```
+
+---
+
+## Current MVP Flow
+
+1. User adds tasks in the frontend dashboard.
+2. User clicks `Plan Day`.
+3. Backend ranks tasks by priority, due date, and effort.
+4. Ollama is used to generate a concise planning summary if available.
+5. If Ollama is unavailable, the planner still works with deterministic logic.
+6. Reminder records are created.
+7. WhatsApp webhook can process completion replies.
+
+---
+
+## Roadmap
+
+### Phase 1: MVP Foundation
+
+- Task CRUD.
+- Daily planning endpoint.
+- Ollama planning summary.
+- WhatsApp webhook reply handling.
+- React dashboard.
+- Three.js assistant scene.
+
+### Phase 2: Real RAG Memory
+
+- Add vector database.
+- Store user preferences.
+- Store task notes and instruction history.
+- Retrieve relevant context during planning.
+- Add memory management UI.
+
+### Phase 3: Google Workspace Automation
+
+- Google OAuth flow.
+- Calendar event import.
+- Calendar conflict detection.
+- Approved calendar event creation.
+- Gmail task extraction.
+- Gmail draft/send approval flow.
+
+### Phase 4: WhatsApp Production Flow
+
+- Reminder scheduler.
+- Template message support.
+- Reply-to-task mapping.
+- Snooze and reschedule automation.
+- Message audit log.
+
+### Phase 5: Premium Agent Experience
+
+- Live planning timeline.
+- Voice command support.
+- 3D event map.
+- Multi-day planning.
+- Analytics dashboard.
+- Mobile-first reminder control.
+
+---
+
+## Security Notes
+
+- Never commit `.env` files.
+- Never commit Google credentials or WhatsApp tokens.
+- Use narrow OAuth scopes first.
+- Require user approval before sending emails or changing calendar events.
+- Verify WhatsApp webhook signatures in production.
+- Encrypt stored Google tokens before production use.
+- Use HTTPS for all production callbacks and webhooks.
+
+---
+
+## Development Notes
+
+PowerShell may block `npm.ps1` on some Windows machines. Use:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+The backend can run without Google, Gmail, WhatsApp, or Ollama credentials. Missing integrations run in safe stub/fallback mode so development can continue.
+
+---
+
+## Project Vision
+
+The goal is not just another calendar app.
+
+The goal is a personal execution agent that understands:
+
+- what the user needs to do,
+- when it should happen,
+- what context matters,
+- what should be reminded,
+- what is already completed,
+- and how to keep the user’s day under control.
+
+RAG Based Event Manager is built around that idea: context-aware planning, controlled automation, and practical daily execution.
+
+---
+
+## Author
+
+Built by [Mr-Vicky-06](https://github.com/Mr-Vicky-06)
+
+Repository:
+
+[https://github.com/Mr-Vicky-06/RAG_BASED_ENVENT_MANGER](https://github.com/Mr-Vicky-06/RAG_BASED_ENVENT_MANGER)
+
+---
+
+## License
+
+Add a license before public production release. MIT is a good default for open-source application projects.
+

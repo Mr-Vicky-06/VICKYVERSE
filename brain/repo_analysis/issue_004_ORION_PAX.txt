@@ -1,0 +1,311 @@
+
+# REPOSITORY: ORION_PAX
+Description: N/A
+Stars: 0
+Forks: 0
+Language: JavaScript
+
+## FOLDER STRUCTURE
+.gitignore
+HAND_GESTURE_MANUAL.md
+LICENSE
+README.md
+SETUP.md
+assets
+assets/music
+assets/music/222 - InstaSong.In.mp3
+assets/music/Aa Seetadevi Navvula - InstaSong.In.mp3
+assets/music/Aaathi Adi Aaathi.mp3
+assets/music/Aasa Kooda.mp3
+assets/music/Arabic Kuthu - Halamithi Habibo.mp3
+assets/music/Aval.mp3
+assets/music/Ayyayo Nenju.mp3
+assets/music/Azhage Azhage En Azhage.mp3
+assets/music/Azhagiye.mp3
+assets/music/Bae - Masstamilan.mp3
+assets/music/Bujji.mp3
+assets/music/Daavuya.mp3
+assets/music/Dippam Dappam.mp3
+assets/music/Enna Nadanthaalum.mp3
+assets/music/Enna Solla Pogirai.mp3
+assets/music/Erimalayin Magale.mp3
+assets/music/Goindhammavaala.mp3
+assets/music/Haiyo Haiyo.flac
+assets/music/Hayyoda.mp3
+assets/music/Heeriye - Arijit Singh 320 Kbps.mp3
+assets/music/Hi Sonna Pothum.mp3
+assets/music/Idhazhin Oram.mp3
+assets/music/Imaikkariye.mp3
+assets/music/Imaye Imaye.mp3
+assets/music/Kadhaippoma.mp3
+assets/music/Kadhal Aasai.mp3
+assets/music/Kadhal Cricket (Love (Not Out)).mp3
+assets/music/Kanave Kanave.mp3
+assets/music/Kannadi Poove.mp3
+assets/music/Kannala Kannala - Masstamilan.mp3
+assets/music/Kannu-Veesi.mp3
+assets/music/Katchi Sera.mp3
+assets/music/Konjam (Version-1).mp3
+assets/music/Konjam (Version-2).mp3
+assets/music/Konjam Konjam.mp3
+assets/music/Manogari.mp3
+assets/music/Marappadhilai Nenje.flac
+assets/music/Megamo Aval.mp3
+assets/music/Mehabooba.mp3
+assets/music/Naan Un.mp3
+assets/music/Natpu.mp3
+assets/music/Nee Kavithaigala.mp3
+assets/music/Nee Partha Vizhigal.mp3
+assets/music/New York Nagaram.mp3
+assets/music/OMG Ponnu.mp3
+assets/music/Og Sambavam.mp3
+assets/music/Oh Shanthi Shanthi.mp3
+assets/music/Otha Sollaala.mp3
+assets/music/Oxygen.mp3
+assets/music/Pakkam Vanthu.mp3
+assets/music/Pathikichu.mp3
+assets/music/Paththavaikkum.mp3
+assets/music/Pirai Thedum.mp3
+assets/music/Po Nee Po.mp3
+assets/music/Pogaadhe - Tamil.mp3
+assets/music/Pookal Pookum Tharunam - Masstamilan.mp3
+assets/music/Porkanda Singam.mp3
+assets/music/Railin Oligal.mp3
+assets/music/Rendu Kaadhal.mp3
+assets/music/Sakkarakatti.mp3
+assets/music/Selfie Pulla.mp3
+assets/music/Senjitaley.mp3
+assets/music/Single Pasanga.mp3
+assets/music/Sirikkadhey.mp3
+assets/music/Sithira Puthiri.mp3
+assets/music/Theansudare.mp3
+assets/music/Top Tucker.mp3
+assets/music/Two Two Two.mp3
+assets/music/Ullaallaa.mp3
+assets/music/Usure.mp3
+assets/music/Vaa Kannamma.mp3
+assets/music/Vaadi Nee Va.mp3
+assets/music/Vaayamoodi Summa Iru Da - Karaoke.mp3
+assets/music/Vaseegara.mp3
+assets/music/Vazhithunaiye - Masstamilan.mp3
+assets/music/Veesum Velichathile.mp3
+assets/music/Venmegam Pennaga.mp3
+assets/music/Whistle Podu.mp3
+assets/music/Yaar Indha Saalai Oram.mp3
+assets/music/Yaaro En Nenjai.mp3
+assets/music/Yaen Ennai Pirindhaai.mp3
+assets/music/Yathe Yathe.mp3
+assets/music/Yedi.mp3
+assets/music/Yendi Vittu Pona.mp3
+assets/music/Yennai Maatrum Kadhale - Masstamilan.mp3
+assets/music/oru thala.mpeg
+backend
+backend/__pycache__
+backend/__pycache__/main.cpython-312.pyc
+backend/agents
+backend/agents/__pycache__
+backend/agents/__pycache__/agent.cpython-312.pyc
+backend/agents/__pycache__/planner.cpython-312.pyc
+backend/agents/agent.py
+backend/agents/executor.py
+backend/agents/planner.py
+backend/api
+backend/api/__pycache__
+backend/api/__pycache__/voice.cpython-312.pyc
+backend/api/voice.py
+backend/backend
+backend/backend/database
+backend/backend/database/memory.db
+backend/backend/database/vectors.json
+backend/calendar
+backend/calendar/calendar_service.py
+backend/calendar/scheduler.py
+backend/core
+backend/core/__init__.py
+backend/core/__pycache__
+backend/core/__pycache__/__init__.cpython-312.pyc
+backend/core/__pycache__/orchestrator.cpython-312.pyc
+backend/core/__pycache__/validator.cpython-312.pyc
+backend/core/orchestrator.py
+backend/core/permission_manager.py
+backend/core/state_manager.py
+backend/core/validator.py
+backend/data
+backend/data/temp
+backend/data/temp/speech.mp3
+backend/gesture_processor
+backend/gesture_processor/__init__.py
+backend/gesture_processor/gesture_mapper.py
+backend/image_gen
+backend/image_gen/__init__.py
+backend/image_gen/generation_client.py
+backend/main.py
+backend/memory
+backend/memory/__pycache__
+backend/memory/__pycache__/conversation_store.cpython-312.pyc
+backend/memory/__pycache__/memory_manager.cpython-312.pyc
+backend/memory/__pycache__/user_profile.cpython-312.pyc
+backend/memory/__pycache__/vector_store.cpython-312.pyc
+backend/memory/conversation_store.py
+backend/memory/memory_manager.py
+backend/memory/user_profile.py
+backend/memory/vector_store.py
+backend/music
+backend/music/__pycache__
+backend/music/__pycache__/library_manager.cpython-312.pyc
+backend/music/__pycache__/player_controller.cpython-312.pyc
+backend/music/__pycache__/playlist_manager.cpython-312.pyc
+backend/music/library_manager.py
+backend/music/player_controller.py
+backend/music/playlist_manager.py
+backend/requirements.txt
+backend/services
+backend/services/__init__.py
+backend/services/__pycache__
+backend/services/__pycache__/__init__.cpython-312.pyc
+backend/services/__pycache__/websocket_manager.cpython-312.pyc
+backend/services/websocket_manager.py
+backend/test_ollama.py
+backend/tools
+backend/tools/__init__.py
+backend/tools/__pycache__
+backend/tools/__pycache__/__init__.cpython-312.pyc
+backend/tools/__pycache__/calendar_tool.cpython-312.pyc
+backend/tools/__pycache__/music_tool.cpython-312.pyc
+backend/tools/__pycache__/notes_tool.cpython-312.pyc
+backend/tools/calendar_tool.py
+backend/tools/music_tool.py
+backend/tools/notes_tool.py
+frontend
+frontend/index.html
+frontend/package-lock.json
+frontend/package.json
+frontend/postcss.config.js
+frontend/public
+frontend/public/assets
+frontend/public/assets/noise.svg
+frontend/public/optimus.glb
+frontend/src
+frontend/src/App.jsx
+frontend/src/components
+frontend/src/components/CommandBar.jsx
+frontend/src/components/cursor
+frontend/src/components/cursor/CustomCursor.jsx
+frontend/src/components/floating_entities
+frontend/src/components/floating_entities/notes
+frontend/src/components/floating_entities/notes/NoteShard.jsx
+frontend/src/components/gesture
+frontend/src/components/gesture/GestureController.jsx
+frontend/src/components/gesture/GestureEngine.jsx
+frontend/src/components/gesture/GestureFeedback.jsx
+frontend/src/components/nebula
+frontend/src/components/nebula/OrionNebula.jsx
+frontend/src/components/orb
+frontend/src/components/orb/OrbEffects.jsx
+frontend/src/components/orb/OrionOrb.jsx
+frontend/src/components/orb/OrionPax.jsx
+frontend/src/components/panels
+frontend/src/components/panels/SystemStatus.jsx
+frontend/src/components/panels/calendar
+frontend/src/components/panels/calendar/CalendarPanel.jsx
+frontend/src/components/panels/music
+frontend/src/components/panels/music/MusicLibraryPopup.jsx
+frontend/src/components/panels/music/MusicPanel.jsx
+frontend/src/components/panels/music/SongCard.jsx
+frontend/src/components/panels/music/useHowler.js
+frontend/src/components/panels/notes
+frontend/src/components/panels/notes/NotesPanel.jsx
+frontend/src/components/ui
+frontend/src/components/ui/Layout.jsx
+frontend/src/core
+frontend/src/core/gravityEngine.js
+frontend/src/core/interactionEngine.js
+frontend/src/core/popupManager.js
+frontend/src/index.css
+frontend/src/main.jsx
+frontend/src/pages
+frontend/src/pages/Assistant.jsx
+frontend/src/pages/FluidCanvas.jsx
+frontend/src/services
+frontend/src/services/socket.js
+frontend/src/store
+frontend/src/store/musicLibraryStore.js
+frontend/src/store/musicStore.js
+frontend/src/store/panelStore.js
+frontend/src/store/uiStore.js
+frontend/tailwind.config.js
+frontend/vite.config.js
+handgesture_guide.md
+start_orion.bat
+start_orion_antigravity.bat
+
+## DEPENDENCIES (requirements.txt / package.json)
+
+
+## README
+# 🌌 ORION PAX
+
+**ORION PAX** is an advanced, fully local AI assistant designed to seamlessly integrate intelligent interactions with a cutting-edge **Hand Gesture Control System**. Featuring dynamic Web3D graphics, local Large Language Models (LLM), and real-time vision algorithms, ORION pushes the boundary of natural human-computer interaction.
+
+## ✨ Key Features
+
+- **🧠 Intelligent Layer (Ollama):** Powered by local LLM models (e.g., Llama 3) for intent parsing, conversational context, and execution—all processed securely on your machine.
+- **🎥 Neural Vision Engine:** Utilizes Google MediaPipe and standard webcams to detect, track, and interpret hand gestures without relying on cloud processing.
+- **🌐 Web Search Mode:** Expand ORION's knowledge asynchronously via integrated web retrieval protocols.
+- **🎨 Dynamic UI & WebGL Graphics:** Smooth web interface built on React, Three.js, and framer-motion that responds intuitively to your motions.
+- **⚙️ Stable Diffusion (Optional):** Dynamically generate stunning UI backgrounds and icon textures using a locally hosted Automatic1111 setup.
+
+## 🛠️ Technology Stack
+
+**Frontend:**
+- **React 18 & Vite**
+- **Three.js & React Three Fiber** (WebGL rendering)
+- **Google MediaPipe** (Hand point tracking)
+- **Framer Motion** (Smooth UI animations)
+- **Tailwind CSS** (Styling)
+
+**Backend / AI Core:**
+- **Ollama** (Local LLM API provider)
+- **Node.js & Socket.io** (Real-time telemetry)
+- **Stable Diffusion WebUI / Automatic1111** (Optional AI Generation)
+
+## 🚀 Getting Started
+
+### 1. Requirements & Core Setup
+- **The Brain**: Download and install [Ollama](https://ollama.com). Open your terminal and run `ollama pull llama3`. Keep the Ollama server running.
+- **The Vision**: Ensure your computer has a connected, functioning standard webcam.
+- **The Art (Optional)**: Set up [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) and launch it with the `--api` flag enabled (e.g., `set COMMANDLINE_ARGS=--api` running on port 7860).
+
+### 2. Installation
+Navigate to your project root to run locally:
+
+```bash
+# Terminal 1: Navigate to backend and install
+cd backend
+npm install
+npm start
+
+# Terminal 2: Navigate to frontend and install
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 🖐️ Master Command Interface (Gestures)
+
+ORION can be controlled entirely through neural gesture mapping. For optimal use, ensure clear lighting and distinct hand signs.
+
+- 🖐️ **OPEN PALM** - *Wake & Listen* (Opens audio pipeline)
+- ✊ **CLOSED FIST** - *Reset & Stop* (Emergency override)
+- 🤏 **PINCH** - *Select & Interact* (Virtual Mouse Click & Drag)
+- ✌️ **V-SIGN** - *Analysis & Scroll* (Retrieval & Data Navigation)
+- 🤟 **SIGN OF HORNS** - *Web Intelligence Mode* (Enables Web Search)
+- ☝️ **INDEX FINGER UP** - *Agenda & Schedule* (Time management)
+- 🤌 **MIDDLE PINCH** - *Sonic Archive Selection*
+- 🖐️ **THREE-FINGER SPREAD** - *Archive Management* (Open full UI overlays)
+
+## 🛡️ Privacy First
+No visual or audio data ever leaves your computer. All vision and intent processing operates entirely via local inference capabilities securely within your environment.
+

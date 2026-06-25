@@ -1,0 +1,485 @@
+
+# REPOSITORY: ROVIK
+Description: N/A
+Stars: 0
+Forks: 0
+Language: TypeScript
+
+## FOLDER STRUCTURE
+.github
+.github/workflows
+.github/workflows/ci.yml
+.gitignore
+README.md
+apps
+apps/api
+apps/api/.coverage.Vicky.pid27020.XAYXCkyx.HTDZ4dgNYUbh
+apps/api/.dockerignore
+apps/api/.env.example
+apps/api/Dockerfile
+apps/api/alembic.ini
+apps/api/examples
+apps/api/examples/optimization-request.json
+apps/api/migrations
+apps/api/migrations/env.py
+apps/api/migrations/script.py.mako
+apps/api/migrations/versions
+apps/api/migrations/versions/.gitkeep
+apps/api/pyproject.toml
+apps/api/routeiq
+apps/api/routeiq/__init__.py
+apps/api/routeiq/api
+apps/api/routeiq/api/__init__.py
+apps/api/routeiq/api/middleware.py
+apps/api/routeiq/api/v1
+apps/api/routeiq/api/v1/__init__.py
+apps/api/routeiq/api/v1/router.py
+apps/api/routeiq/api/v1/routes
+apps/api/routeiq/api/v1/routes/__init__.py
+apps/api/routeiq/api/v1/routes/analytics.py
+apps/api/routeiq/api/v1/routes/copilot.py
+apps/api/routeiq/api/v1/routes/dispatch.py
+apps/api/routeiq/api/v1/routes/events.py
+apps/api/routeiq/api/v1/routes/health.py
+apps/api/routeiq/api/v1/routes/intelligence.py
+apps/api/routeiq/api/v1/routes/ml_predictions.py
+apps/api/routeiq/api/v1/routes/optimization.py
+apps/api/routeiq/api/v1/routes/optimizations.py
+apps/api/routeiq/api/v1/routes/orders.py
+apps/api/routeiq/api/v1/routes/riders.py
+apps/api/routeiq/api/v1/routes/tracking.py
+apps/api/routeiq/application
+apps/api/routeiq/application/__init__.py
+apps/api/routeiq/application/dispatch
+apps/api/routeiq/application/dispatch/__init__.py
+apps/api/routeiq/application/dispatch/deviation_service.py
+apps/api/routeiq/application/dispatch/use_cases.py
+apps/api/routeiq/application/events
+apps/api/routeiq/application/events/__init__.py
+apps/api/routeiq/application/events/ports.py
+apps/api/routeiq/application/ingestion
+apps/api/routeiq/application/ingestion/ai_extractor.py
+apps/api/routeiq/application/ingestion/geocoding_service.py
+apps/api/routeiq/application/ingestion/import_workflow.py
+apps/api/routeiq/application/ingestion/ocr_engine.py
+apps/api/routeiq/application/intelligence
+apps/api/routeiq/application/intelligence/ml_service.py
+apps/api/routeiq/application/optimization
+apps/api/routeiq/application/optimization/__init__.py
+apps/api/routeiq/application/optimization/ports.py
+apps/api/routeiq/application/optimization/use_cases.py
+apps/api/routeiq/core
+apps/api/routeiq/core/config.py
+apps/api/routeiq/core/errors.py
+apps/api/routeiq/core/logging.py
+apps/api/routeiq/dependencies.py
+apps/api/routeiq/domain
+apps/api/routeiq/domain/__init__.py
+apps/api/routeiq/domain/events.py
+apps/api/routeiq/domain/geo.py
+apps/api/routeiq/domain/operations.py
+apps/api/routeiq/domain/optimization.py
+apps/api/routeiq/infrastructure
+apps/api/routeiq/infrastructure/__init__.py
+apps/api/routeiq/infrastructure/database
+apps/api/routeiq/infrastructure/database/__init__.py
+apps/api/routeiq/infrastructure/database/models.py
+apps/api/routeiq/infrastructure/database/session.py
+apps/api/routeiq/infrastructure/events
+apps/api/routeiq/infrastructure/events/__init__.py
+apps/api/routeiq/infrastructure/events/memory_event_store.py
+apps/api/routeiq/infrastructure/events/noop_event_bus.py
+apps/api/routeiq/infrastructure/events/redis_event_bus.py
+apps/api/routeiq/infrastructure/optimization
+apps/api/routeiq/infrastructure/optimization/__init__.py
+apps/api/routeiq/infrastructure/optimization/heuristic_optimizer.py
+apps/api/routeiq/infrastructure/optimization/ortools_optimizer.py
+apps/api/routeiq/infrastructure/routing
+apps/api/routeiq/infrastructure/routing/__init__.py
+apps/api/routeiq/infrastructure/routing/haversine_router.py
+apps/api/routeiq/infrastructure/routing/telemetry_filter.py
+apps/api/routeiq/main.py
+apps/api/routeiq/ml
+apps/api/routeiq/ml/__init__.py
+apps/api/routeiq/ml/model_artifacts
+apps/api/routeiq/ml/model_artifacts/.gitkeep
+apps/api/routeiq/ml/model_artifacts/selected_operational_model.json
+apps/api/routeiq/ml/predictor.py
+apps/api/routeiq/realtime
+apps/api/routeiq/realtime/__init__.py
+apps/api/routeiq/realtime/connection_manager.py
+apps/api/routeiq/schemas
+apps/api/routeiq/schemas/__init__.py
+apps/api/routeiq/schemas/auth.py
+apps/api/routeiq/schemas/common.py
+apps/api/routeiq/schemas/dispatch.py
+apps/api/routeiq/schemas/intelligence.py
+apps/api/routeiq/schemas/operations.py
+apps/api/routeiq/schemas/optimization.py
+apps/api/routeiq/security
+apps/api/routeiq/security/__init__.py
+apps/api/routeiq/security/auth.py
+apps/api/rovik_api.egg-info
+apps/api/rovik_api.egg-info/PKG-INFO
+apps/api/rovik_api.egg-info/SOURCES.txt
+apps/api/rovik_api.egg-info/dependency_links.txt
+apps/api/rovik_api.egg-info/requires.txt
+apps/api/rovik_api.egg-info/top_level.txt
+apps/api/scripts
+apps/api/scripts/data_generation
+apps/api/scripts/data_generation/data_quality_validator.py
+apps/api/scripts/data_generation/feature_engineering_pipeline.py
+apps/api/scripts/data_generation/generate_synthetic_data.py
+apps/api/scripts/data_generation/ingest_osm_data.py
+apps/api/scripts/data_generation/ml_historical_deliveries.csv
+apps/api/scripts/data_generation/ml_training_pipeline.py
+apps/api/scripts/data_generation/models
+apps/api/scripts/data_generation/models/delay_lightgbm.pkl
+apps/api/scripts/data_generation/models/eta_xgboost.pkl
+apps/api/scripts/data_generation/models/sla_risk_xgboost.pkl
+apps/api/scripts/data_generation/storage_optimizer.py
+apps/api/scripts/data_generation/synthetic_orders.csv
+apps/api/scripts/data_generation/synthetic_riders.csv
+apps/api/scripts/data_generation/synthetic_vehicles.csv
+apps/api/tests
+apps/api/tests/test_auth.py
+apps/api/tests/test_copilot.py
+apps/api/tests/test_dispatch.py
+apps/api/tests/test_ingestion.py
+apps/api/tests/test_optimization.py
+apps/api/tests/test_optimization_advanced.py
+apps/api/tests/test_telemetry.py
+apps/web
+apps/web/.dockerignore
+apps/web/.env.example
+apps/web/.eslintrc.json
+apps/web/Dockerfile
+apps/web/next-env.d.ts
+apps/web/next.config.mjs
+apps/web/package-lock.json
+apps/web/package.json
+apps/web/postcss.config.js
+apps/web/src
+apps/web/src/app
+apps/web/src/app/ai-ops
+apps/web/src/app/ai-ops/page.tsx
+apps/web/src/app/analytics
+apps/web/src/app/analytics/page.tsx
+apps/web/src/app/data-sources
+apps/web/src/app/data-sources/page.tsx
+apps/web/src/app/dispatch
+apps/web/src/app/dispatch/page.tsx
+apps/web/src/app/globals.css
+apps/web/src/app/layout.tsx
+apps/web/src/app/live-operations
+apps/web/src/app/live-operations/page.tsx
+apps/web/src/app/optimization
+apps/web/src/app/optimization/page.tsx
+apps/web/src/app/orders
+apps/web/src/app/orders/create
+apps/web/src/app/orders/create/page.tsx
+apps/web/src/app/orders/layout.tsx
+apps/web/src/app/orders/page.tsx
+apps/web/src/app/orders/smart-import
+apps/web/src/app/orders/smart-import/page.tsx
+apps/web/src/app/orders/validation-center
+apps/web/src/app/orders/validation-center/page.tsx
+apps/web/src/app/overview
+apps/web/src/app/overview/page.tsx
+apps/web/src/app/page.tsx
+apps/web/src/app/rider
+apps/web/src/app/rider/page.tsx
+apps/web/src/app/settings
+apps/web/src/app/settings/page.tsx
+apps/web/src/components
+apps/web/src/components/animated-dispatch-map.tsx
+apps/web/src/components/copilot
+apps/web/src/components/copilot/CopilotChat.tsx
+apps/web/src/components/dispatch-map.tsx
+apps/web/src/components/map-panel.tsx
+apps/web/src/components/optimization
+apps/web/src/components/optimization/OptimizationPanel.tsx
+apps/web/src/components/shared
+apps/web/src/components/shared/client-shell.tsx
+apps/web/src/components/shared/sidebar.tsx
+apps/web/src/hooks
+apps/web/src/hooks/useWebSocketSync.ts
+apps/web/src/lib
+apps/web/src/lib/api.ts
+apps/web/src/lib/sample-data.ts
+apps/web/src/stores
+apps/web/src/stores/operations-store.ts
+apps/web/src/stores/useAIStore.ts
+apps/web/src/stores/useDispatchStore.ts
+apps/web/src/stores/useFleetStore.ts
+apps/web/src/stores/useOptimizationStore.ts
+apps/web/src/stores/useSettingsStore.ts
+apps/web/tailwind.config.ts
+apps/web/tsconfig.json
+assets
+assets/ai_copilot.png
+assets/architecture.png
+assets/dashboard_banner.png
+datasets
+datasets/telemetry_extract.parquet
+docker-compose.yml
+docs
+docs/adr
+docs/adr/0001-modular-monolith-first.md
+docs/adr/0002-event-driven-redis-first.md
+docs/adr/0003-ortools-optimization-core.md
+docs/adr/0004-postgis-geospatial-foundation.md
+docs/adr/0005-ai-as-operational-copilot.md
+docs/api-contracts.md
+docs/architecture.md
+docs/data-ml-architecture.md
+docs/event-contracts.md
+docs/geospatial-data-strategy.md
+docs/implementation-backlog.md
+docs/module-dependency-graph.md
+docs/operational-workflows.md
+docs/platform-blueprint.md
+docs/stage-1-modules.md
+docs/staged-roadmap.md
+docs/telemetry-retention-policy.md
+infra
+infra/clickhouse_schema.sql
+infra/docker
+infra/docker/postgres
+infra/docker/postgres/init.sql
+infrastructure
+infrastructure/README.md
+ml
+ml/.gitignore
+ml/README.md
+ml/analytics
+ml/analytics/.gitkeep
+ml/analytics/area_aggregates_chennai_2026-05-25T04-58-47-022Z.json
+ml/analytics/area_aggregates_chennai_2026-05-25T05-05-36-792Z.json
+ml/analytics/area_aggregates_chennai_2026-05-26T05-41-11-966Z.json
+ml/analytics/area_aggregates_chennai_2026-06-03T10-16-57-001Z.json
+ml/analytics/collection_summary_chennai_2026-05-18T03-25-30-603Z.json
+ml/analytics/collection_summary_chennai_2026-05-25T04-58-39-505Z.json
+ml/analytics/collection_summary_chennai_2026-05-25T05-05-24-814Z.json
+ml/analytics/collection_summary_chennai_2026-05-26T05-41-03-616Z.json
+ml/analytics/collection_summary_chennai_2026-06-03T10-16-54-618Z.json
+ml/analytics/model_training_report_2026-05-25T05-05-42-458Z.json
+ml/analytics/model_training_report_2026-05-26T05-41-17-843Z.json
+ml/analytics/model_training_report_2026-06-03T10-16-58-792Z.json
+ml/analytics/preprocessing_summary_chennai_2026-05-25T04-58-47-022Z.json
+ml/analytics/preprocessing_summary_chennai_2026-05-25T05-05-36-792Z.json
+ml/analytics/preprocessing_summary_chennai_2026-05-26T05-41-11-966Z.json
+ml/analytics/preprocessing_summary_chennai_2026-06-03T10-16-57-001Z.json
+ml/analytics/rider_aggregates_chennai_2026-05-25T04-58-47-022Z.json
+ml/analytics/rider_aggregates_chennai_2026-05-25T05-05-36-792Z.json
+ml/analytics/rider_aggregates_chennai_2026-05-26T05-41-11-966Z.json
+ml/analytics/rider_aggregates_chennai_2026-06-03T10-16-57-001Z.json
+ml/datasets
+ml/datasets/features
+ml/datasets/features/.gitkeep
+ml/datasets/processed
+ml/datasets/processed/.gitkeep
+ml/datasets/raw
+ml/datasets/raw/.gitkeep
+ml/logs
+ml/logs/.gitkeep
+ml/models
+ml/models/checkpoints
+ml/models/checkpoints/.gitkeep
+ml/models/eta_xgboost_v1.joblib
+ml/models/registry
+ml/models/registry/.gitkeep
+ml/pyproject.toml
+ml/rovik_ml.egg-info
+ml/rovik_ml.egg-info/PKG-INFO
+ml/rovik_ml.egg-info/SOURCES.txt
+ml/rovik_ml.egg-info/dependency_links.txt
+ml/rovik_ml.egg-info/requires.txt
+ml/rovik_ml.egg-info/top_level.txt
+ml/rovik_ml
+ml/rovik_ml/__init__.py
+ml/rovik_ml/config.py
+ml/rovik_ml/datasets
+ml/rovik_ml/datasets/__init__.py
+ml/rovik_ml/datasets/synthetic.py
+ml/rovik_ml/etl_telemetry.py
+ml/rovik_ml/evaluation
+ml/rovik_ml/evaluation/__init__.py
+ml/rovik_ml/evaluation/evaluate_models.py
+ml/rovik_ml/features.py
+ml/rovik_ml/inference
+ml/rovik_ml/inference/__init__.py
+ml/rovik_ml/inference/predict.py
+ml/rovik_ml/optimization
+ml/rovik_ml/optimization/vrp_solver.py
+ml/rovik_ml/pipelines
+ml/rovik_ml/pipelines/__init__.py
+ml/rovik_ml/pipelines/generate_demo_dataset.py
+ml/rovik_ml/pipelines/ingest_memory.py
+ml/rovik_ml/pipelines/train_all.py
+ml/rovik_ml/preprocessing
+ml/rovik_ml/preprocessing/__init__.py
+ml/rovik_ml/preprocessing/features.py
+ml/rovik_ml/retention
+ml/rovik_ml/retention/__init__.py
+ml/rovik_ml/retention/policies.py
+ml/rovik_ml/schemas.py
+ml/rovik_ml/storage
+ml/rovik_ml/storage/__init__.py
+ml/rovik_ml/storage/budget.py
+ml/rovik_ml/storage/vector_store.py
+ml/rovik_ml/train_eta_model.py
+ml/rovik_ml/training
+ml/rovik_ml/training/__init__.py
+ml/rovik_ml/training/common.py
+ml/rovik_ml/training/train_anomaly.py
+ml/rovik_ml/training/train_delay.py
+ml/rovik_ml/training/train_delivery_risk.py
+ml/rovik_ml/training/train_eta.py
+ml/rovik_ml/training/train_rider_efficiency.py
+ml/telemetry
+ml/telemetry/.gitkeep
+ml/telemetry/rider_telemetry_chennai_2026-05-18T03-25-30-603Z.jsonl.gz
+ml/telemetry/rider_telemetry_chennai_2026-05-25T04-58-39-505Z.jsonl.gz
+ml/telemetry/rider_telemetry_chennai_2026-05-25T05-05-24-814Z.jsonl.gz
+ml/telemetry/rider_telemetry_chennai_2026-05-26T05-41-03-616Z.jsonl.gz
+ml/telemetry/rider_telemetry_chennai_2026-06-03T10-16-54-618Z.jsonl.gz
+ml/tmp
+ml/tmp/.gitkeep
+ml/vector_store
+ml/vector_store/.gitkeep
+models
+models/eta_xgboost_v1.joblib
+packages
+packages/README.md
+reference_repos
+reference_repos/Route_Optimization_Python
+scripts
+scripts/check.ps1
+scripts/collect-data.ps1
+scripts/collect-demo-data.mjs
+scripts/dev.ps1
+scripts/load_tests
+scripts/load_tests/k6_telemetry.js
+scripts/ml-train.ps1
+scripts/preprocess-collected-data.mjs
+scripts/preprocess-data.ps1
+scripts/run-data-training-cycle.ps1
+scripts/storage
+scripts/storage/data_retention_job.py
+scripts/train-models.ps1
+scripts/train-operational-models.mjs
+services
+services/README.md
+shared
+shared/README.md
+
+## DEPENDENCIES (requirements.txt / package.json)
+
+
+## README
+<div align="center">
+  <img src="assets/dashboard_banner.png" alt="ROVIK Dashboard Banner" width="100%" style="border-radius: 12px; margin-bottom: 20px; box-shadow: 0px 10px 20px rgba(0,0,0,0.5);" />
+
+  <img src="https://img.shields.io/badge/Status-Active-success.svg?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/badge/Version-0.1.0-blue.svg?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/License-MIT-purple.svg?style=for-the-badge" alt="License" />
+
+  <h1>🚀 ROVIK Platform</h1>
+  <h3>Combinatorial Optimization & Autonomous Logistics Orchestration</h3>
+  
+  <p>ROVIK is a textbook-example of modern Cloud-Native Event-Driven Architecture, combining Google OR-Tools for NP-Hard Vehicle Routing Problems (VRP) with Local LLMs for operational intelligence.</p>
+</div>
+
+---
+
+## 1. Executive Summary
+
+In traditional logistics, dispatch management breaks down under high velocity. As rider telemetry nodes increase, database locking and latency spikes cause map UI stuttering and incorrect ETA allocations. **ROVIK** solves this by decoupling the telemetry stream from the relational persistence layer, utilizing a **Redis Pub/Sub** mesh for live operations, and leveraging **Google OR-Tools** alongside predictive **XGBoost ETA models** for optimal fleet routing.
+
+---
+
+## 2. Platform Architecture
+
+<div align="center">
+  <img src="assets/architecture.png" alt="ROVIK Architecture Diagram" width="90%" style="border-radius: 12px; box-shadow: 0px 10px 20px rgba(0,0,0,0.5);" />
+  <p><em>Figure 1: Cloud-Native Logistics Topography</em></p>
+</div>
+
+The architecture follows a strict **CQRS (Command Query Responsibility Segregation)** pattern combined with an **Event-Driven** backbone.
+
+### 2.1 The Data Plane
+- **Relational Integrity:** `PostgreSQL 16` manages the domain state (Orders, Routes, Users) to ensure ACID compliance.
+- **Geospatial Processing:** The `PostGIS` extension enables hardware-accelerated bounding box queries and polygon intersection checks to verify if a rider has entered a geofenced delivery drop zone.
+- **Vector Search:** `pgvector` stores localized dense embeddings generated by the embedding model, used by the AI Copilot for operational RAG (Retrieval-Augmented Generation).
+
+### 2.2 The Real-Time Telemetry Mesh
+Instead of writing 5-second GPS pings directly to a disk-based SQL database, ROVIK leverages an edge-optimized ingestion pipeline:
+1. Mobile clients emit GPS via `WebSocket`.
+2. `FastAPI` ingests the packet, computing the **Haversine Distance** against the last known coordinate.
+3. If the delta exceeds the noise floor ($>10$ meters), the packet is broadcast to `Redis Pub/Sub`.
+4. The React dashboard subscribes to this channel, resulting in sub-millisecond UI updates with zero database locking.
+
+---
+
+## 3. Technology Stack
+
+| Domain | Core Technology | Purpose |
+|--------|----------------|---------|
+| **Frontend UI** | `Next.js 14`, `React 18` | Server-side rendering, component-based layout |
+| **State & Style** | `Zustand`, `TailwindCSS` | Memory-efficient localized state, responsive UI |
+| **Geospatial UI** | `React-Leaflet` | Interactive vector map rendering |
+| **Backend API** | `FastAPI`, `Pydantic` | High-throughput async HTTP and WebSockets |
+| **Algorithm Core**| `Google OR-Tools` | Combinatorial capacity-constrained vehicle routing |
+| **Persistence** | `PostgreSQL`, `PostGIS` | ACID domain state and spatial computations |
+| **Message Broker**| `Redis 7.2` | High-velocity volatile state and Pub/Sub |
+| **AI Intelligence**| `Langchain`, `Ollama` | Local LLM inference and retrieval pipelines |
+
+---
+
+## 4. Artificial Intelligence & Operational Copilot
+
+<div align="center">
+  <img src="assets/ai_copilot.png" alt="ROVIK AI Copilot" width="80%" style="border-radius: 12px; box-shadow: 0px 10px 20px rgba(0,0,0,0.5);" />
+  <p><em>Figure 2: The Operational AI Core</em></p>
+</div>
+
+Logistics platforms generate massive amounts of unstructured context (delay reasons, traffic weather alerts, rider notes). ROVIK converts this into actionable intelligence.
+
+**The Workflow:**
+1. Text streams into the **Ingestion Pipeline**.
+2. An `Ollama`-backed LLM (e.g., Llama 3) extracts structured parameters (Time, Location, Entity).
+3. The context is embedded using a dense retrieval model and stored in `pgvector`.
+4. Dispatchers can query the system in natural language: *"Why is the North-Side route delayed?"*
+5. The `Langchain` LCEL router performs a similarity search, retrieves the recent context, and generates a precise status report.
+
+---
+
+## 5. Deployment & Scalability
+
+ROVIK is natively containerized for immediate horizontal scaling across Kubernetes clusters.
+
+```bash
+# Infrastructure Boot
+docker-compose up -d postgres redis clickhouse
+
+# Backend API Start
+cd apps/api
+source .venv/bin/activate
+uvicorn routeiq.main:app --host 0.0.0.0 --port 8000
+
+# Frontend Workspace Start
+cd apps/web
+npm run dev
+```
+
+### Scale Horizons
+- **App Layer:** `FastAPI` nodes can be replicated infinitely. Redis acts as the central truth for volatile state.
+- **Database Layer:** Heavy analytical queries (e.g., "Average rider velocity across 3 months") are offloaded from PostgreSQL to `ClickHouse`, ensuring transactional database CPU remains unaffected during high-load reporting.
+
+---
+
+<div align="center">
+  <p>Engineered to redefine logistics velocity. Maintained by <strong>Mr-Vicky-06</strong>.</p>
+</div>
+
